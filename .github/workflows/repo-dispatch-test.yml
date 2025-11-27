@@ -1,0 +1,14 @@
+name: CI
+on:
+  repository_dispatch:
+    types: [ waruna_test ]
+    
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: show event payload
+        run: |
+          echo "Event type: ${{ github.event.action }}"
+          echo "Payload: ${{ toJson(github.event.client_payload) }}"
